@@ -5192,7 +5192,7 @@ THE SOFTWARE.
       },
     ]));
     function finishesForParcel(parcel) {
-      return equipmentFinishes.get(homeByParcel.get(parcel).palette);
+      const owner=homeByParcel.get(parcel); return equipmentFinishes.get((owner||projectHomes[0]).palette);
     }
 
     const equipmentToggle = $("site-equipment");
@@ -5372,6 +5372,7 @@ THE SOFTWARE.
       const posts = [[near+.27,outer],[front-.27,outer]];
       if (spaces === 2) posts.push([(near+front)/2,outer]);
       const home = homeByParcel.get(parcel);
+      if (!home) continue;
       const homeAlong = (home.east-east)*Math.cos(angle)+(home.south-south)*Math.sin(angle);
       if (front > homeAlong + home.halfLength + .52) posts.push([front-.27,inner]);
       if (near < homeAlong - home.halfLength - .52) posts.push([near+.27,inner]);
@@ -7877,8 +7878,9 @@ THE SOFTWARE.
     for (const [id,home] of Object.entries(homePlots).sort((a,b)=>a[1].parent-b[1].parent || Number(a[0])-Number(b[0]))) {
       const option=document.createElement("option");
       option.value=id;
-      const {floorArea} = homeByParcel.get(Number(id));
-      option.textContent=home.label+" · "+number.format(home.area/100)+" сот. · дом "+number.format(floorArea)+" м²";
+      const home=homeByParcel.get(Number(id));
+      if(!home) continue;
+      option.textContent=home.label+" · "+number.format(home.area/100)+" сот. · дом "+number.format(home.floorArea)+" м²";
       plotPicker.append(option);
     }
     plotPicker.value=selectedPlot;
