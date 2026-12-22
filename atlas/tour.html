@@ -22793,7 +22793,27 @@ function finishYard1403(s,key,tex,U,atlas,dynamicShadow){
       return Math.abs(dx*cos+dz*sin)<halfLength && Math.abs(-dx*sin+dz*cos)<halfWidth;
     }
 
+    function walkVehicleAt(east,south) {
+  if(!isWalking())return null; // driveClear() shares canWalkTo()
+  function overlaps(body) {
+    const dx=east-body.east,dz=south-body.south;
+    if(Math.abs(dx)>body.radius+walkRadius || Math.abs(dz)>body.radius+walkRadius)return false;
+    const u=Math.max(0,Math.abs(dx*body.sin+dz*body.cos)-body.length);
+    const v=Math.max(0,Math.abs(dx*body.cos-dz*body.sin)-body.halfWidth);
+    return u*u+v*v<walkRadius*walkRadius;
+  }
+  if(drive.car.visible && drive.car.parent?.visible) {
+    const body=drive.collisionBody();
+    if(overlaps(body))return body;
+  }
+  if(trafficRoot.visible)for(const npc of roadsideTraffic) {
+    if(!npc.active)continue;
+    for(const body of npc.pose.boxes)if(overlaps(body))return body;
+  }
+  return null;
+}
     function canWalkTo(east,south) {
+      if(walkVehicleAt(east,south))return false;
       if (east <= x[0] || east >= x.at(-1) || south <= z[0] || south >= z.at(-1)) return false;
       if (blocksExistingBuilding(east,south) || blocksYardFence(east,south)) return false;
       const [left,top,right,bottom] = projectCollisionBounds;
@@ -22829,7 +22849,8 @@ function finishYard1403(s,key,tex,U,atlas,dynamicShadow){
         // Slide along the actual walls, including houses rotated off the world axes.
         const cell=Math.floor(eyeEast/12)+'/'+Math.floor(eyeSouth/12);
         const box=housesToggle.checked&&plotHouseCells.get(cell)?.find(b=>b[7]&&hitsWalkBox(eyeEast+dx,eyeSouth+dz,b));
-        const c=box?box[2]:1,s=box?box[3]:0;
+        const carHit=walkVehicleAt(eyeEast+dx,eyeSouth+dz);
+        const c=carHit?carHit.sin:box?box[2]:1,s=carHit?carHit.cos:box?box[3]:0;
         const u=dx*c+dz*s,v=dz*c-dx*s;
         const moves=[[u*c,u*s],[-v*s,v*c]];
         if(Math.abs(v)>Math.abs(u))moves.reverse();
