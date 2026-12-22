@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171d17">
+<title>Тихонькая · За крышами</title>
+<meta name="description" content="Цифровой посёлок в Уймонской долине. Шесть остановок на пути от долины до дома.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/dusk.webp" as="image">
+<link rel="stylesheet" href="editions.css">
+<script src="editions.js" defer></script>
+</head>
+<body class="ridge"><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="east" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="diag" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 1.8 21.3 7v10L12 22.2 2.7 17V7ZM2.7 7 12 12.2 21.3 7M12 12.2v10M7.4 4.4l9.3 5.2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M1 8h22M1 15h22"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="flower" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4M8 2l8 20M2 8l20 8M2 16l20-8M8 22l8-20"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+</svg>
+<main><section class="cover" id="home" aria-label="Тихонькая">
+   <div class="depth">
+     <img class="ridge-photo" src="assets/dusk.webp" alt="Вечерний свет на фасадах Барнов у подножия гор" fetchpriority="high">
+     <h1 class="word"><img src="assets/ridge.svg?v=3" alt="Тихонькая"></h1>
+     <div class="cutout"><img class="ridge-photo" src="assets/dusk.webp" alt=""></div>
+     <button class="spot point-1" data-photo="gazebo" aria-label="Открыть кадр · Беседка"><span class="bead"></span><span class="tag">Беседка <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#diag"/></svg></span></button><button class="spot point-2" data-photo="barn" aria-label="Открыть кадр · Барн 128"><span class="bead"></span><span class="tag">Барн 128 <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#diag"/></svg></span></button><button class="spot point-3" data-photo="path" aria-label="Открыть кадр · Терраса"><span class="bead"></span><span class="tag">Терраса <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#diag"/></svg></span></button>
+   </div>
+   <header class="mast">
+ <a class="identity" href="#home" aria-label="Тихонькая, в начало"><svg class="logo" viewBox="0 0 62 46" fill="none" aria-hidden="true"><path d="M3 42V20L30 4l28 16v22M13 42V24l17-10 18 10v18M23 42V29l7-4 8 4v13" stroke="currentColor" stroke-width="4.3" stroke-linejoin="miter"/><path d="M30 24v18" stroke="currentColor" stroke-width="4"/></svg><span><b>Горный Алтай</b><span>Уймонская долина</span></span></a>
+ <nav id="links" aria-label="Разделы"><a href="#place">О месте</a><a href="#route">Маршрут</a><a href="#house">Архитектура</a><a href="#gallery">Галерея</a></nav>
+ <a class="visit" href="tour.html?stop=valley&amp;from=ridge"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#cube"/></svg> Прогулка в 3D</a>
+ <button class="hamburger" aria-controls="links" aria-expanded="false" aria-label="Меню"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#menu"/></svg><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#close"/></svg></button>
+ </header>
+   <div class="lead">
+    <div><p>Цифровой посёлок<br>в Уймонской долине</p>
+    <a class="action" href="#route">Начать прогулку <svg aria-hidden="true" class="i down" viewBox="0 0 24 24"><use href="#east"/></svg></a></div>
+    <button class="pack" data-photo="interior" aria-label="Открыть фотоальбом">
+     <span class="fan"><img src="assets/gazebo-sm.webp" alt=""><img src="assets/bedroom-sm.webp" alt=""><img src="assets/interior-sm.webp" alt=""></span>
+     <span>Внутри дома <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#diag"/></svg></span>
+    </button>
+   </div>
+ </section>
+ <section class="about space" id="place">
+   <div class="liner"><span>01</span>О месте</div>
+   <div class="about-body"><h2>Между лугами<br>и <em>горами</em></h2>
+   <div><p>С высоты видны изгиб дороги и первые крыши. Внизу, за деревянной изгородью, дорожка ведёт через сад к дому.</p>
+   <p>«Тихонькая» — наш цифровой посёлок на Алтае. Мы ещё уточняем планировку и облик домов.</p></div></div>
+   <button class="panorama" data-photo="valley" aria-label="Рассмотреть долину"><img src="assets/valley.webp" loading="lazy" alt="Алтай, Уймонская долина"><span><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#expand"/></svg></span></button>
+ </section>
+ <section class="journey space" id="route">
+  <div class="liner"><span>02</span>Маршрут</div>
+  <div class="spread"><h2>Прогулка</h2><div class="steer">
+  <button class="ring" data-move="-1" aria-label="Назад по маршруту"><svg aria-hidden="true" class="i left" viewBox="0 0 24 24"><use href="#east"/></svg></button><span id="meter" aria-live="polite">01 / 06</span><button class="ring" data-move="1" aria-label="Дальше по маршруту"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#east"/></svg></button></div></div>
+  <div class="strips" role="group" aria-label="Остановки"><article class="stop active" data-key="valley">
+   <img src="assets/above.webp" loading="lazy" alt="">
+   <button data-stage="0" aria-label="Долина" aria-pressed="true"><span>01</span><b>Долина</b></button>
+   <div class="subject"><h3>Посёлок с высоты</h3><p>Между склонами видны первые крыши. Вдоль края луга идёт дорога, по которой мы попадём в посёлок.</p>
+   <a class="visit" href="tour.html?stop=valley&amp;from=ridge" tabindex="0"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#cube"/></svg> Открыть в 3D</a></div>
+   </article><article class="stop" data-key="street">
+   <img src="assets/lane.webp" loading="lazy" alt="">
+   <button data-stage="1" aria-label="Улица" aria-pressed="false"><span>02</span><b>Улица</b></button>
+   <div class="subject"><h3>По улице</h3><p>На повороте стоит деревянный дом с тёмной крышей. У ворот припаркован рыжий пикап. Свернём к беседке за домом.</p>
+   <a class="visit" href="tour.html?stop=street&amp;from=ridge" tabindex="-1"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#cube"/></svg> Открыть в 3D</a></div>
+   </article><article class="stop" data-key="garden">
+   <img src="assets/gazebo.webp" loading="lazy" alt="">
+   <button data-stage="2" aria-label="Сад" aria-pressed="false"><span>03</span><b>Сад</b></button>
+   <div class="subject"><h3>Через сад</h3><p>От беседки пройдём по каменным плитам к дому. За поворотом дорожки начинается терраса.</p>
+   <a class="visit" href="tour.html?stop=garden&amp;from=ridge" tabindex="-1"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#cube"/></svg> Открыть в 3D</a></div>
+   </article><article class="stop" data-key="terrace">
+   <img src="assets/terrace.webp" loading="lazy" alt="">
+   <button data-stage="3" aria-label="Терраса" aria-pressed="false"><span>04</span><b>Терраса</b></button>
+   <div class="subject"><h3>На террасе</h3><p>Под свесом крыши стоит большой стол. За стеклянными дверями уже видна гостиная.</p>
+   <a class="visit" href="tour.html?stop=terrace&amp;from=ridge" tabindex="-1"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#cube"/></svg> Открыть в 3D</a></div>
+   </article><article class="stop" data-key="interior">
+   <img src="assets/interior.webp" loading="lazy" alt="">
+   <button data-stage="4" aria-label="Гостиная" aria-pressed="false"><span>05</span><b>Гостиная</b></button>
+   <div class="subject"><h3>Кухня-гостиная</h3><p>Утренний свет проходит через высокие окна и ложится на обеденный стол. Дальше по коридору — спальни.</p>
+   <a class="visit" href="tour.html?stop=interior&amp;from=ridge" tabindex="-1"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#cube"/></svg> Открыть в 3D</a></div>
+   </article><article class="stop" data-key="bedroom">
+   <img src="assets/bedroom.webp" loading="lazy" alt="">
+   <button data-stage="5" aria-label="Спальня" aria-pressed="false"><span>06</span><b>Спальня</b></button>
+   <div class="subject"><h3>В спальне</h3><p>В конце дома тише всего. В зеркале у изголовья снова видны сад и склоны гор, откуда началась прогулка.</p>
+   <a class="visit" href="tour.html?stop=bedroom&amp;from=ridge" tabindex="-1"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#cube"/></svg> Открыть в 3D</a></div>
+   </article></div>
+  <div class="mobile-stages"><button data-choice="0" aria-label="К остановке · Долина"><img loading="lazy" src="assets/above.webp" alt=""><span>Долина</span></button><button data-choice="1" aria-label="К остановке · Улица"><img loading="lazy" src="assets/lane.webp" alt=""><span>Улица</span></button><button data-choice="2" aria-label="К остановке · Сад"><img loading="lazy" src="assets/gazebo.webp" alt=""><span>Сад</span></button><button data-choice="3" aria-label="К остановке · Терраса"><img loading="lazy" src="assets/terrace.webp" alt=""><span>Терраса</span></button><button data-choice="4" aria-label="К остановке · Гостиная"><img loading="lazy" src="assets/interior.webp" alt=""><span>Гостиная</span></button><button data-choice="5" aria-label="К остановке · Спальня"><img loading="lazy" src="assets/bedroom.webp" alt=""><span>Спальня</span></button></div>
+  <button class="continue" id="onward">Дальше <span>По улице</span> <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#east"/></svg></button>
+ </section>
+ <section class="homes space" id="house">
+   <div class="liner"><span>03</span>Архитектура</div>
+   <h2>Два дома</h2>
+   <div class="duet">
+    <article>
+     <button class="model existing" data-photo="path" aria-label="Рассмотреть Барн 128"><img loading="lazy" src="assets/path.webp" alt="Терраса Барна 128 после дождя"><span><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#expand"/></svg></span></button>
+     <div class="model-title"><h3>Барн 128</h3><span>8 × 16 м</span></div>
+     <p>Три спальни, кабинет и кухня-гостиная. Раздвижные двери выходят на деревянную террасу во всю ширину дома.</p>
+     <div class="model-links"><a class="ink-link" href="tour.html?stop=interior&amp;from=ridge">Войти в 3D <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#diag"/></svg></a><button class="ink-link" id="plan">Планировка <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#expand"/></svg></button></div>
+    </article>
+    <article id="barn144">
+     <div class="model new"><iframe title="Объёмный макет Барна 144" loading="lazy" data-src="barn144/index.html"></iframe></div>
+     <div class="model-title"><h3>Барн 144</h3><span>9 × 16 м</span></div>
+     <p>Кухня с островом объединена с гостиной. В доме три спальни и кабинет, у террасы — хозблок.</p>
+     <div class="model-links"><button class="ink-link" id="model-full" aria-expanded="false">Развернуть макет <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#expand"/></svg></button></div>
+    </article>
+   </div>
+ </section>
+ <section class="photos space" id="gallery">
+   <div class="liner"><span>04</span>Галерея</div>
+   <div class="spread"><h2>Кадры посёлка</h2><button class="ink-link" data-photo="valley">Все 14 кадров <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#diag"/></svg></button></div>
+   <div class="wall"><button data-photo="dusk" aria-label="Рассмотреть · Дома в сумерках"><img loading="lazy" src="assets/dusk.webp" alt=""><span><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#expand"/></svg></span></button><button data-photo="bedroom" aria-label="Рассмотреть · Спальня"><img loading="lazy" src="assets/bedroom.webp" alt=""><span><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#expand"/></svg></span></button><button data-photo="gazebo" aria-label="Рассмотреть · Сад"><img loading="lazy" src="assets/gazebo.webp" alt=""><span><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#expand"/></svg></span></button><button data-photo="through" aria-label="Рассмотреть · Окно в сад"><img loading="lazy" src="assets/through.webp" alt=""><span><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#expand"/></svg></span></button><button data-photo="interior" aria-label="Рассмотреть · Гостиная"><img loading="lazy" src="assets/interior.webp" alt=""><span><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#expand"/></svg></span></button></div>
+ </section>
+ <footer><a class="identity" href="#home"><svg class="logo" viewBox="0 0 62 46" fill="none" aria-hidden="true"><path d="M3 42V20L30 4l28 16v22M13 42V24l17-10 18 10v18M23 42V29l7-4 8 4v13" stroke="currentColor" stroke-width="4.3" stroke-linejoin="miter"/><path d="M30 24v18" stroke="currentColor" stroke-width="4"/></svg> Тихонькая</a><a href="designs.html">Варианты дизайна <svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#diag"/></svg></a><a href="#home" aria-label="Наверх" class="ring"><svg aria-hidden="true" class="i up" viewBox="0 0 24 24"><use href="#east"/></svg></a></footer>
+ <dialog id="lightbox" aria-label="Просмотр">
+    <button class="ring close" aria-label="Закрыть"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#close"/></svg></button>
+    <button class="ring previous" aria-label="Предыдущий кадр"><svg aria-hidden="true" class="i left" viewBox="0 0 24 24"><use href="#east"/></svg></button>
+    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+    <button class="ring next" aria-label="Следующий кадр"><svg aria-hidden="true" class="i " viewBox="0 0 24 24"><use href="#east"/></svg></button>
+ </dialog></main>
+</body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#263a31">
+  <title>Тихонькая — цифровой посёлок на Алтае</title>
+  <meta name="description" content="Прогулка по цифровому посёлку в Уймонской долине. Посмотрите на дома с высоты и загляните в Барн 128.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/prata-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="route.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 22 7.5v10L12 23 2 17.5v-10zM2 7.5 12 13l10-5.5M12 13v10M7 4.8l10 5.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  </svg>
+  <main>
+    <section class="hero" id="home" aria-label="Виды посёлка">
+      <div class="scenery"><img src="assets/valley.webp" srcset="assets/valley-m.webp 1000w, assets/valley.webp 1658w" sizes="(max-aspect-ratio: 1/1) 165vh, 100vw" fetchpriority="high" alt="Вид на посёлок у подножия гор в Уймонской долине"></div>
+      <header>
+        <a class="brand" href="#home" aria-label="Тихонькая, в начало"><img src="assets/mark.svg" alt="" width="90" height="58"></a>
+        <nav id="nav" aria-label="Основное меню">
+          <a href="#place">О посёлке</a><a href="#route">Маршрут</a><a href="#house">Архитектура</a><a href="#gallery">Галерея</a>
+        </nav>
+        <a class="pill enter" href="tour.html?stop=valley&amp;from=classic"><svg><use href="#cube"/></svg>Открыть в 3D</a>
+        <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+      </header>
+      <div class="hero-copy">
+        <p class="eyebrow">Горный Алтай <i></i> Уймонская долина</p>
+        <h1>Тихонькая</h1>
+        <a class="pill start" href="#route">Начать прогулку <svg><use href="#arrow"/></svg></a>
+      </div>
+      <div class="controls">
+        <div class="paginator">
+          <button class="round prev" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button>
+          <button class="round next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button>
+          <span class="counter"><b>01</b><span class="track"></span>05</span>
+        </div>
+        <a href="#place" class="scroll" aria-label="Перейти к рассказу о посёлке"><svg viewBox="0 0 26 44"><path d="M13 1v39m-9-9 9 9 9-9"/></svg></a>
+        <div class="thumbs" aria-label="Выбор кадра"></div>
+        <span class="sr" id="slide-label" aria-live="polite"></span>
+      </div>
+    </section>
+    <section id="place" class="section place">
+      <div class="copy">
+        <p class="label">О посёлке</p>
+        <h2>В Уймонской<br>долине</h2>
+        <p>С высоты хорошо видно, как устроен двор. Дорожка огибает дом и ведёт от террасы к беседке. Чуть дальше за изгородью начинаются луга.</p>
+        <p>«Тихонькая» — наш проект цифрового посёлка на Алтае. Мы ещё уточняем планировку и облик домов.</p>
+        <a class="text-link" href="#route">Пройти по маршруту <svg><use href="#arrow"/></svg></a>
+      </div>
+      <figure><img loading="lazy" src="assets/court.webp" alt="Деревянный дом и сад с высоты"><figcaption>Двор Барна 128 <span>Визуализация</span></figcaption></figure>
+    </section>
+    <section id="route" class="route" aria-label="Маршрут прогулки">
+      <div class="journey-scene"></div>
+      <div class="route-heading"><p class="eyebrow">Маршрут прогулки</p><div id="route-steps"></div></div>
+      <div class="route-copy" aria-live="polite">
+        <h2 id="stop-name"></h2>
+        <p id="stop-description"></p>
+        <a class="pill" id="stop-view"><svg><use href="#cube"/></svg>Продолжить в 3D</a>
+      </div>
+      <div class="route-controls">
+        <button class="round prev" aria-label="Назад по маршруту"><svg><use href="#arrow"/></svg></button>
+        <button id="forward"><span></span> <span class="round"><svg><use href="#arrow"/></svg></span></button>
+      </div>
+    </section>
+    <section id="house" class="section house">
+      <div class="copy">
+        <p class="label">Архитектура</p>
+        <h2>Барн 128</h2>
+        <p>Одноэтажный дом с тремя спальнями и кабинетом. Из кухни-гостиной через раздвижные двери можно выйти на крытую террасу.</p>
+        <dl><div><dt>Габариты дома</dt><dd>8 × 16 м</dd></div><div><dt>Площадь по контуру</dt><dd>128 м²</dd></div><div><dt>В том числе терраса</dt><dd>24 м²</dd></div></dl>
+        <div class="actions">
+          <a href="tour.html?stop=interior&amp;from=classic" class="pill solid">Войти в дом <svg><use href="#out"/></svg></a>
+          <button id="layout" class="text-link">Планировка <svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <button class="photo" data-photo="barn" aria-label="Увеличить вид дома"><img src="assets/barn.webp" loading="lazy" alt="Фасад Барна 128 с деревянной террасой"></button>
+    </section>
+    <section class="section gallery" id="gallery">
+      <div class="section-heading"><h2>Галерея</h2><p class="label">Дом и сад</p></div>
+      <div class="grid"></div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="78" height="50">Тихонькая</a>
+    <p>Цифровой посёлок в Уймонской долине</p>
+    <a class="round up" href="#home" aria-label="Наверх"><svg><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-label="Просмотр">
+    <button class="close round" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <button class="round prev" aria-label="Предыдущее изображение"><svg><use href="#arrow"/></svg></button>
+    <figure id="media"></figure>
+    <button class="round next" aria-label="Следующее изображение"><svg><use href="#arrow"/></svg></button>
+  </dialog>
+</body>
+</html>

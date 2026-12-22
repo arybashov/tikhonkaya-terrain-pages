@@ -1,0 +1,39 @@
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 800;unicode-range:U+0400-052F,U+2116;font-display:swap}
+html,body,body main{padding:0;margin:0;width:100%;max-width:none;background:#1f3029;color:#fcf9f2}
+body .layout{display:block}
+body .viewer{position:relative;border:0;border-radius:0}
+body .viewer #viewport{height:100dvh;min-height:0;border:0;border-radius:0}
+body :is(.masthead,#daylight,.sidebar,.toolbar,.plot-menu,.compass,.mobile-view-controls,.camera-height,.scale,.zoom,.map-labels,.public-pins,.site-label,.shop-pins){display:none!important}
+#mobile-motion-controls{position:absolute;inset:auto 0 0;background:none;padding:0;pointer-events:none}
+#walk-controls:not([hidden]){position:absolute;left:22px;bottom:22px;pointer-events:auto}
+body .viewer-foot{background:#1f3029;font:500 12px/1.6 Manrope,sans-serif;color:#eee9db}
+body .viewer-foot a{color:inherit}
+.guidance,#tour-loading{position:fixed;z-index:12;font:600 15px/1.4 Manrope,Arial,sans-serif;color:#fffdf6}
+.guidance{left:3vw;top:max(20px,env(safe-area-inset-top));right:3vw;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.guidance a,.stages,.guidance button{display:flex;gap:14px;align-items:center;color:inherit;pointer-events:auto;font:inherit;cursor:pointer;text-decoration:none}
+.guidance a,.stages{background:#172a23d9;border:1px solid #fff4;border-radius:42px;padding:8px;backdrop-filter:blur(16px);box-shadow:0 6px 26px #0e201822}
+.guidance a{padding:10px 24px;font-size:14px}
+.guidance a span{font-size:20px}
+.guidance button{justify-content:center;min-width:42px;height:42px;padding:0 16px;border:0;border-radius:36px;background:#faf6e9;color:#25382b}
+.guidance button:hover{background:#e5ddc0}
+.guidance button:disabled{opacity:.42;cursor:default}
+.stages>div{display:flex;flex-direction:column;justify-content:center;min-width:112px}
+#tour-back{font-size:19px;border:1px solid #fff7;background:none;color:white;padding:0}
+#tour-back:hover:enabled{background:#fffa;color:#1d3322}
+#tour-progress{letter-spacing:.15em;font-size:10px;font-weight:600;opacity:.78}
+#tour-loading{z-index:19;inset:0;background:linear-gradient(#14231fd9,#132b21d9),url(assets/valley-m.webp) center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px;text-align:center}
+#tour-loading p{font-size:clamp(20px,3vw,40px);margin:16px 0 0}
+#tour-loading span{max-width:38ch;opacity:.8}
+#tour-loading a{color:inherit;margin-top:22px;font-size:13px;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:680px){
+  .guidance{font-size:13px;top:14px}
+  .guidance a,.stages{padding:5px;gap:8px}
+  .guidance a{font-size:0;gap:0;justify-content:center;width:42px;height:42px}
+  .guidance button{padding:0 10px;gap:5px;min-width:38px;height:38px}
+  .stages>div{min-width:65px}
+  #mobile-motion-controls{position:fixed!important;z-index:9;bottom:0;left:0;right:0;height:0}
+  #mobile-motion-controls .horizon-controls:not([hidden]){display:contents}
+  #walk-controls:not([hidden]){left:13px;bottom:18px;--pad:106px}
+}
+@media(max-width:350px){.guidance button{padding:0 6px;font-size:12px}.stages{gap:5px}.stages>div{min-width:58px}}
