@@ -53,17 +53,16 @@ footer #reset{font-size:14px;letter-spacing:.04em;border:1px solid #fff5;width:6
 const $=id=>document.getElementById(id);
 const scene=$('scene'),cube=$('cube'),hint=$('hint');
 const query=new URLSearchParams(location.search);
-const original=query.get('source')==='engine';
-// Match the native side tile on a 1x display. Keep the same angular overscan
-// at the borders as bake-spheres.cjs, independently of zoom and device scale.
-const faceSize=original?1280:1254;
-const radius=faceSize*256/513;
+// capture-panoramas.cjs exports six 90° faces. Overlap by one CSS pixel
+// to avoid hairlines between neighbouring faces during rotation.
+const faceSize=1280;
+const radius=(faceSize-1)/2;
 cube.style.setProperty('--face',faceSize+'px');
 cube.style.setProperty('--offset',-faceSize/2+'px');
 const pages=new Map(Object.entries({ridge:'index.html',trail:'trail.html',album:'album.html',classic:'classic.html'}));
 const from=pages.has(query.get('from'))?query.get('from'):'ridge';
 const faces=['rotateY(0deg)','rotateY(-90deg)','rotateY(-180deg)','rotateY(-270deg)','rotateX(-90deg)','rotateX(90deg)'];
-const pitchByStop=original?[-18,-5,-3,-22,-24,-17]:[-21,-4,-4,-10,-11,-10];
+const pitchByStop={valley:-18,street:-5,garden:-3,terrace:-22,interior:-24,bedroom:-17};
 const clamp=(a,b,x)=>Math.max(a,Math.min(b,x));
 let index=0,stamp=0,yaw=0,pitch=0,zoom=1,focal=1,timer,first=true;
 const pointers=new Map();
@@ -75,9 +74,7 @@ function render(){
   cube.style.transform='translateZ('+focal+'px) rotateX('+pitch+'deg) rotateY('+yaw+'deg)';
 }
 function reset(){
-  yaw=0;pitch=pitchByStop[index];
-  // Give the gable and furniture some space on a narrow phone.
-  zoom=(!original && scene.clientWidth<scene.clientHeight) ? .86 : 1;
+  yaw=0;pitch=pitchByStop[journey[index].id]??0;zoom=1;
   render();
 }
 async function show(n){
@@ -90,12 +87,12 @@ async function show(n){
   if(heading){yaw=heading;render()}
   $('tour-back').disabled=n===0;
   $('tour-place').textContent=stop.short;
-  $('tour-progress').textContent='0'+(n+1)+' / 06';
+  $('tour-progress').textContent=[n+1,journey.length].map(v=>String(v).padStart(2,'0')).join(' / ');
   $('direction').textContent=journey[n+1]?.short||'Завершить';
   $('exit').href=pages.get(from)+'#route-'+stop.id;
   const suffix='?stop='+stop.id+'&from='+from;
   $('walk').href='tour.html'+suffix;
-  if(location.protocol!=='file:')history.replaceState(null,'',suffix+(original?'&source=engine':'')+(heading?'&yaw='+heading:''));
+  if(location.protocol!=='file:')history.replaceState(null,'',suffix+(heading?'&yaw='+heading:''));
   document.title=stop.short+' · Тихонькая 360°';
   hint.hidden=false;hint.textContent='Загружаем панораму…';
   scene.setAttribute('aria-busy','true');
@@ -105,7 +102,7 @@ async function show(n){
     img.alt='';img.draggable=false;
     img.style.transform=rotation+' translateZ(-'+radius+'px)';
     img.fetchPriority=k===0?'high':'auto';
-    img.src='assets/'+(original?'pano-':'sphere-')+stop.id+'-'+k+'.webp'+(original?'':'?v=hd2');
+    img.src='assets/pano-'+stop.id+'-'+k+'.webp';
     return img;
   });
   try{
