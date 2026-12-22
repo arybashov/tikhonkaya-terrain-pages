@@ -12,7 +12,7 @@ html,body{height:100%;overflow:hidden;user-select:none;font:600 14px/1.4 Manrope
 #scene{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden;outline:none}
 #scene:active{cursor:grabbing}
 #cube{position:absolute;top:50%;left:50%;width:0;height:0;transform-style:preserve-3d}
-#cube img{position:absolute;left:-513px;top:-513px;width:1026px;height:1026px;pointer-events:none;backface-visibility:hidden}
+#cube img{position:absolute;left:var(--offset);top:var(--offset);width:var(--face);height:var(--face);pointer-events:none;backface-visibility:hidden}
 .guidance{top:max(14px,env(safe-area-inset-top))}
 .guidance a{white-space:nowrap}
 #hint,footer{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;left:50%;transform:translateX(-50%)}
@@ -54,6 +54,12 @@ const $=id=>document.getElementById(id);
 const scene=$('scene'),cube=$('cube'),hint=$('hint');
 const query=new URLSearchParams(location.search);
 const original=query.get('source')==='engine';
+// Match the native side tile on a 1x display. Keep the same angular overscan
+// at the borders as bake-spheres.cjs, independently of zoom and device scale.
+const faceSize=original?1280:1254;
+const radius=faceSize*256/513;
+cube.style.setProperty('--face',faceSize+'px');
+cube.style.setProperty('--offset',-faceSize/2+'px');
 const pages=new Map(Object.entries({ridge:'index.html',trail:'trail.html',album:'album.html',classic:'classic.html'}));
 const from=pages.has(query.get('from'))?query.get('from'):'ridge';
 const faces=['rotateY(0deg)','rotateY(-90deg)','rotateY(-180deg)','rotateY(-270deg)','rotateX(-90deg)','rotateX(90deg)'];
@@ -80,6 +86,8 @@ async function show(n){
   const seq=++stamp,stop=journey[n];
   clearTimeout(timer);
   index=n;reset();pointers.clear();
+  const heading=seq===1 ? Number(query.get('yaw'))%360 : 0;
+  if(heading){yaw=heading;render()}
   $('tour-back').disabled=n===0;
   $('tour-place').textContent=stop.short;
   $('tour-progress').textContent='0'+(n+1)+' / 06';
@@ -87,7 +95,7 @@ async function show(n){
   $('exit').href=pages.get(from)+'#route-'+stop.id;
   const suffix='?stop='+stop.id+'&from='+from;
   $('walk').href='tour.html'+suffix;
-  if(location.protocol!=='file:')history.replaceState(null,'',suffix+(original?'&source=engine':''));
+  if(location.protocol!=='file:')history.replaceState(null,'',suffix+(original?'&source=engine':'')+(heading?'&yaw='+heading:''));
   document.title=stop.short+' · Тихонькая 360°';
   hint.hidden=false;hint.textContent='Загружаем панораму…';
   scene.setAttribute('aria-busy','true');
@@ -95,8 +103,9 @@ async function show(n){
   const images=faces.map((rotation,k)=>{
     const img=new Image();
     img.alt='';img.draggable=false;
-    img.style.transform=rotation+' translateZ(-512px)';
-    img.src='assets/'+(original?'pano-':'sphere-')+stop.id+'-'+k+'.webp';
+    img.style.transform=rotation+' translateZ(-'+radius+'px)';
+    img.fetchPriority=k===0?'high':'auto';
+    img.src='assets/'+(original?'pano-':'sphere-')+stop.id+'-'+k+'.webp'+(original?'':'?v=hd2');
     return img;
   });
   try{
