@@ -12,7 +12,7 @@ html,body{height:100%;overflow:hidden;user-select:none;font:600 14px/1.4 Manrope
 #scene{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden;outline:none}
 #scene:active{cursor:grabbing}
 #cube{position:absolute;top:50%;left:50%;width:0;height:0;transform-style:preserve-3d}
-#cube img{position:absolute;left:-512.5px;top:-512.5px;width:1025px;height:1025px;pointer-events:none;backface-visibility:hidden}
+#cube img{position:absolute;left:-513px;top:-513px;width:1026px;height:1026px;pointer-events:none;backface-visibility:hidden}
 .guidance{top:max(14px,env(safe-area-inset-top))}
 .guidance a{white-space:nowrap}
 #hint,footer{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;left:50%;transform:translateX(-50%)}
@@ -53,10 +53,11 @@ footer #reset{font-size:14px;letter-spacing:.04em;border:1px solid #fff5;width:6
 const $=id=>document.getElementById(id);
 const scene=$('scene'),cube=$('cube'),hint=$('hint');
 const query=new URLSearchParams(location.search);
+const original=query.get('source')==='engine';
 const pages=new Map(Object.entries({ridge:'index.html',trail:'trail.html',album:'album.html',classic:'classic.html'}));
 const from=pages.has(query.get('from'))?query.get('from'):'ridge';
 const faces=['rotateY(0deg)','rotateY(-90deg)','rotateY(-180deg)','rotateY(-270deg)','rotateX(-90deg)','rotateX(90deg)'];
-const pitchByStop=[-18,-5,-3,-22,-24,-17];
+const pitchByStop=original?[-18,-5,-3,-22,-24,-17]:[-21,-4,-4,-10,-11,-10];
 const clamp=(a,b,x)=>Math.max(a,Math.min(b,x));
 let index=0,stamp=0,yaw=0,pitch=0,zoom=1,focal=1,timer,first=true;
 const pointers=new Map();
@@ -67,7 +68,12 @@ function render(){
   scene.style.perspective=focal+'px';
   cube.style.transform='translateZ('+focal+'px) rotateX('+pitch+'deg) rotateY('+yaw+'deg)';
 }
-function reset(){yaw=0;pitch=pitchByStop[index];zoom=1;render()}
+function reset(){
+  yaw=0;pitch=pitchByStop[index];
+  // Give the gable and furniture some space on a narrow phone.
+  zoom=(!original && scene.clientWidth<scene.clientHeight) ? .86 : 1;
+  render();
+}
 async function show(n){
   if(n<0)return;
   if(n>=journey.length){location.href=pages.get(from)+'#house';return}
@@ -81,7 +87,7 @@ async function show(n){
   $('exit').href=pages.get(from)+'#route-'+stop.id;
   const suffix='?stop='+stop.id+'&from='+from;
   $('walk').href='tour.html'+suffix;
-  if(location.protocol!=='file:')history.replaceState(null,'',suffix);
+  if(location.protocol!=='file:')history.replaceState(null,'',suffix+(original?'&source=engine':''));
   document.title=stop.short+' · Тихонькая 360°';
   hint.hidden=false;hint.textContent='Загружаем панораму…';
   scene.setAttribute('aria-busy','true');
@@ -90,7 +96,7 @@ async function show(n){
     const img=new Image();
     img.alt='';img.draggable=false;
     img.style.transform=rotation+' translateZ(-512px)';
-    img.src='assets/pano-'+stop.id+'-'+k+'.webp';
+    img.src='assets/'+(original?'pano-':'sphere-')+stop.id+'-'+k+'.webp';
     return img;
   });
   try{
@@ -102,7 +108,10 @@ async function show(n){
     hint.textContent='Потяните, чтобы осмотреться';
     timer=setTimeout(()=>hint.hidden=true,3700);
   }catch{
-    if(seq===stamp)hint.textContent='Ошибка загрузки. Нажмите 360° ещё раз';
+    if(seq===stamp){
+      scene.setAttribute('aria-busy','false');
+      hint.textContent='Ошибка загрузки. Нажмите 360° ещё раз';
+    }
   }
 }
 function distance(){
