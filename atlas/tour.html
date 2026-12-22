@@ -663,18 +663,39 @@
 <div id="tour-loading">
   <img src="assets/mark.svg" alt="" width="90">
   <p>Открываем посёлок в 3D</p>
-  <span>Загружаем дома и ландшафт</span>
-  <a href="index.html#route">Вернуться к фотографиям</a>
+  <span role="status">Загружаем дома и ландшафт</span>
+  <button type="button" hidden>Повторить загрузку</button>
+  <a id="tour-pano" href="tour-360.html">Лёгкая прогулка 360°</a>
+  <a id="tour-photos" href="index.html#route">Вернуться к фотографиям</a>
 </div>
 <script>
   const message = document.querySelector('#tour-loading');
   const returnPages = new Map(Object.entries({album:'album.html',trail:'trail.html',classic:'classic.html',ridge:'index.html'}));
   const tourSource = new URLSearchParams(location.search).get('from');
   const comeback = returnPages.get(tourSource) || 'index.html';
-  message.querySelector('a').href = document.getElementById('tour-exit').href = comeback+'#route';
+  const tourLoading = message.querySelector('span');
+  const tourRetry = message.querySelector('button');
+  const returnToStop = () => {
+    const here = new URLSearchParams(location.search).get('stop');
+    const stop = typeof journey!=='undefined' && journey.find(s=>s.id===here);
+    message.querySelector('#tour-photos').href = document.getElementById('tour-exit').href = comeback+(stop?'#route-'+stop.id:'#route');
+    message.querySelector('#tour-pano').href='tour-360.html?stop='+(stop?.id||'valley')+'&from='+(returnPages.has(tourSource)?tourSource:'ridge');
+  };
+  returnToStop();
+  tourRetry.onclick = () => location.reload();
   const loadingFallback = setTimeout(() => {
-    if (message.isConnected) message.querySelector('span').textContent = 'Для просмотра нужен браузер с поддержкой WebGL 2. Можно продолжить по фотографиям.';
-  }, 35000);
+    if (message.isConnected) tourLoading.textContent = 'Загрузка занимает больше времени, чем обычно. Можно подождать или продолжить по фотографиям.';
+  }, 20000);
+  function tourFailure(kind) {
+    clearTimeout(loadingFallback);
+    returnToStop();
+    message.querySelector('p').textContent='Не удалось открыть прогулку';
+    tourLoading.textContent=kind==='webgl'?'Браузер не смог запустить WebGL 2. Закройте другие вкладки и повторите попытку.':
+      kind==='lost'?'Браузер остановил 3D. Закройте другие вкладки и попробуйте ещё раз.':
+      'Не удалось загрузить сцену. Попробуйте ещё раз или продолжите по фотографиям.';
+    tourRetry.hidden=false;
+    if(!message.isConnected)document.body.append(message);
+  }
 </script>
 
 <header class="masthead">
@@ -4843,7 +4864,15 @@ THE SOFTWARE.
   const fallback = $("fallback");
   const fallbackMessage = $("fallback-message");
 
-  function showFallback() {
+  
+  const quality=new URLSearchParams(location.search).get('quality');
+  const pocket=quality==='mobile'||(quality!=='full'&&
+    (navigator.userAgentData?.mobile || matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<900));
+  const tourCanvas=document.createElement('canvas');
+  let tourContext;
+  const tourFrame=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  function showFallback(reason) {
+    tourFailure(reason);
     viewport.querySelector("canvas")?.remove();
     viewport.dataset.mode = "fallback";
     viewport.dataset.ready = "fallback";
@@ -5030,9 +5059,9 @@ THE SOFTWARE.
     const { x, z, base, parcel, palette, places, mapDetailExtent } = data;
     const raw = Uint8Array.from(atob(data.encodedHeights), (character) => character.charCodeAt(0));
     const height = new DataView(raw.buffer);
-    const render = new T.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+    const render = new T.WebGLRenderer({ canvas:tourCanvas,context:tourContext,alpha:true,antialias:tourContext.getContextAttributes().antialias });
     render.setClearColor(0, 0);
-    render.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+    render.setPixelRatio(Math.min(window.devicePixelRatio || 1, pocket ? 1.25 : 1.7));
     render.domElement.setAttribute("aria-hidden", "true");
     viewport.insertBefore(render.domElement, viewport.querySelector(".toolbar"));
 
@@ -14208,14 +14237,14 @@ const EzTreeGenerator=((module,require)=>{var te=Object.create;var R=Object.defi
       const d=orbitView?1:Math.max(.1,Math.hypot(p.x-x,p.z-z,dy));
       const height=batch.orig[0].matrix[i*16+5]*surface.scale.y*batch.height;
       const pixels=.5*birchPixels.value*camera.projectionMatrix.elements[5]*height/d;
-      const size=orbitView?pixels:Math.max(pixels,408/d);
+      const size=orbitView?pixels:Math.max(pixels,408/d)*(pocket?.62:1);
       return size<=31?0:size<51?5:size>(batch.mask[i]===1?96:116)?1:4;
     }
 
     const treeBatches=[];
     function bakeForest(){
       const cells=10;
-      const canvasSize=Math.min(render.capabilities.maxTextureSize,innerWidth<600?1024:2048);
+      const canvasSize=Math.min(render.capabilities.maxTextureSize,(pocket||innerWidth<600)?1024:2048);
       const atlas=new T.WebGLRenderTarget(canvasSize,canvasSize,{
         minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,
         depthBuffer:true,stencilBuffer:false
@@ -15404,6 +15433,7 @@ const EzTreeGenerator=((module,require)=>{var te=Object.create;var R=Object.defi
     }
 
     function createVillageTrees(species='birch'){
+      if(pocket)return {species,enabled:true};
       const cedar=species==='cedar',conifer=cedar||species==='larch',garden=!conifer&&species!=='birch';
       const names={cedar:'Кедр сибирский',rowan:'Рябина',bird_cherry:'Черёмуха',apple:'Яблоня',larch:'Лиственница',birch:'Берёза'};
       const skin=garden?gardenSkin(species):conifer?needleSkin(cedar):birchSkin(),forms=conifer?[27443,17712,752467,39171]:[196357,1282973,418063];
@@ -15604,7 +15634,7 @@ const EzTreeGenerator=((module,require)=>{var te=Object.create;var R=Object.defi
         for(let i=0;i<rows.length;i++){
           const [,,x,z,h]=rows[i],old=mask[i];
           // Camera rotation alone must never swap a crown.
-          const range=Math.min(150,Math.max(11,Math.min(89,h*11.4))*zoom)*(old?1.16:1);
+          const range=Math.min(pocket?30:150,Math.max(11,Math.min(89,h*(pocket?5:11.4)))*zoom)*(old?1.16:1);
           const dy=p.y-orig[0].matrix[i*16+13]*surface.scale.y;
           const detail=orbitView?h/metres>(old?71:86)&&
             Math.hypot(x-orbit.target.x,z-orbit.target.z)<metres*Math.max(render.domElement.width,render.domElement.height)*2+45:
@@ -15810,7 +15840,7 @@ const EzTreeGenerator=((module,require)=>{var te=Object.create;var R=Object.defi
       const groups=new Map();
       for(const row of rows){
         const [,sp,x,z,,,seed]=row;
-        const variants=sp==='cedar'?2:outer===hedgeMesh?2:outer?3:sp==='apple'?2:sp==='currant'||sp==='honeysuckle'?3:4;
+        const variants=pocket?(outer?1:2):sp==='cedar'?2:outer===hedgeMesh?2:outer?3:sp==='apple'?2:sp==='currant'||sp==='honeysuckle'?3:4;
         const k=sp+':'+plantKey(x,z,seed)%variants;
         if(!groups.has(k))groups.set(k,[]);
         groups.get(k).push(row);
@@ -15876,7 +15906,7 @@ const EzTreeGenerator=((module,require)=>{var te=Object.create;var R=Object.defi
     const specimen=createVillageTrees(),larix=createVillageTrees('larch');
     const cedars=createVillageTrees('cedar');
     const orchard=['rowan','bird_cherry','apple'].map(sp=>createVillageTrees(sp));
-    const resolveBirches=crownResolve();
+    const resolveBirches=pocket?()=>{}:crownResolve();
     plantHedges(["raspberry","currant","raspberry","honeysuckle","currant","currant","honeysuckle","raspberry","currant","raspberry","raspberry","raspberry","raspberry","currant","currant","honeysuckle","raspberry","raspberry","raspberry","currant","currant","raspberry","raspberry","currant","raspberry","raspberry","currant","honeysuckle","raspberry","raspberry","raspberry","currant","raspberry","raspberry","raspberry","currant","raspberry","currant","currant","raspberry","currant","raspberry","honeysuckle","currant","currant","honeysuckle","raspberry","currant","honeysuckle","currant","currant","raspberry","currant","currant","honeysuckle","currant","currant","raspberry","raspberry","currant","honeysuckle","currant","raspberry","honeysuckle","currant","currant","honeysuckle","raspberry","currant","raspberry","raspberry","currant","raspberry","currant","currant","raspberry","currant","currant","raspberry","currant","currant","honeysuckle","currant","currant","honeysuckle","currant","currant","honeysuckle","raspberry","raspberry","honeysuckle","currant","raspberry","honeysuckle","currant","currant","raspberry","raspberry","currant","raspberry","currant","currant","honeysuckle","currant","raspberry","raspberry","raspberry","currant","honeysuckle","raspberry","raspberry","honeysuckle","raspberry","raspberry","raspberry","raspberry","currant","raspberry","raspberry","currant","raspberry","raspberry","raspberry","honeysuckle","raspberry","raspberry","raspberry","currant","currant","raspberry","raspberry","currant","raspberry","currant","currant","honeysuckle","currant","currant","raspberry","currant","raspberry","honeysuckle","currant","currant","raspberry","currant","currant","honeysuckle","raspberry","raspberry","honeysuckle"]);
     // Irregular low outcrops. Each cluster rests below grade, out of the lawns.
     const outcrops=[[256.328,-82.689,0.658,1.586,3,true],[258.153,-88.405,0.913,1.032,2,true],[255.696,-60.595,0.841,0.005,3,true],[269.964,-65.23,0.803,3.507,4,true],[274.668,-78.109,0.913,0.005,2,true],[274.819,-86.516,0.801,2.488,2,true],[263.094,-95.376,0.697,5.976,3,true],[256.845,-103.776,0.74,2.376,3,true],[287.388,-93.505,0.841,2.635,4,true],[300.184,-100.533,1.009,5.36,4,true],[259.094,-116.044,1.037,1.3,2,true],[239.079,-121.511,0.714,5.122,2,true],[96.889,125.756,1.036,0.01,2,false],[107.25,121.651,0.878,3.919,4,false],[76.91,137.263,0.961,4.552,4,false],[113.115,141.798,0.948,2.294,3,false],[138.132,103.019,0.87,2.652,2,false],[147.04,91.74,0.894,4.255,4,false],[174.165,41.441,1.068,3.979,2,false],[189.925,16.199,0.677,5.674,4,false],[222.594,-17.482,0.913,2.84,3,false],[251.192,-39.048,0.736,4.849,3,false],[-186.466,104.673,0.677,2.594,2,false],[-84.868,286.229,0.808,6.193,3,false],[19.103,-152.918,0.997,2.617,3,false],[54.096,-154.025,0.77,5.968,2,false],[123.104,-148.429,0.664,0.777,2,false],[167.81,-137.058,0.745,1.03,3,false],[-84.088,-168.051,0.901,1.47,4,false],[-135.117,-164.898,0.862,4.816,4,false]];
@@ -18317,7 +18347,14 @@ const EzTreeGenerator=((module,require)=>{var te=Object.create;var R=Object.defi
       return new Promise((resolve, reject) => {
         const picture = new Image();
         picture.onload = () => {
-          const texture = new T.Texture(picture);
+          
+          let image=picture;
+          if(pocket&&/^surroundings-(fields|roads)$/.test(elementId)){
+            image=document.createElement('canvas');
+            image.width=1024;image.height=Math.round(picture.height*1024/picture.width);
+            image.getContext('2d').drawImage(picture,0,0,image.width,image.height);
+          }
+          const texture = new T.Texture(image);
           texture.anisotropy = Math.min(8, render.capabilities.getMaxAnisotropy());
           texture.needsUpdate = true;
           resolve(texture);
@@ -20476,7 +20513,7 @@ const EzTreeGenerator=((module,require)=>{var te=Object.create;var R=Object.defi
     }
     function makeSunRange(objects,vector,nearSpan,nearSize){
       
-      const mobileAtlas=innerWidth<600;
+      const mobileAtlas=pocket||innerWidth<600;
       const span=116, limit=Math.min(render.capabilities.maxTextureSize,render.getContext().getParameter(render.getContext().MAX_RENDERBUFFER_SIZE));
       const size=Math.min(mobileAtlas?1024:1536,Math.floor(limit*.4));
       const farSize=Math.min(mobileAtlas?1536:2560,limit-size);
@@ -20686,7 +20723,7 @@ function bakeRoomLight(){
     function makeLocalLight(vector,direct,diffuse){
       const gl=render.getContext();
       const maxEdge=Math.min(320,gl.getParameter(gl.MAX_3D_TEXTURE_SIZE));
-      const compact=innerWidth<600;
+      const compact=pocket||innerWidth<600;
       const frame=new T.Matrix4(),uniforms={
         roomLight:{value:new T.Data3DTexture(new Uint8Array(4),1,1,1)},
         roomMatrix:{value:frame},roomBlend:{value:0}
@@ -20792,7 +20829,7 @@ function bakeRoomLight(){
         vec4 traceLight(vec3 p,vec3 d,vec3 invSize,inout float contact){
           vec4 sum=vec4(0.);
           float t=1.05,level=.12;
-          for(int i=0;i<${innerWidth<600?5:6};i++){
+          for(int i=0;i<${(pocket||innerWidth<600)?5:6};i++){
             vec3 uv=(p+d*t)*invSize;
             if(any(lessThan(uv,vec3(0.)))||any(greaterThan(uv,vec3(1.))))break;
             vec4 incoming=textureLod(roomLight,uv,level);
@@ -20812,10 +20849,10 @@ function bakeRoomLight(){
           vec3 start=p+n*.96;
           contact=0.;
           vec4 sum=traceLight(start,n,invSize,contact)*.22;
-          for(int i=0;i<${innerWidth<600?4:6};i++){
-            float angle=(float(i)+.25)*6.2831853/float(${innerWidth<600?4:6});
+          for(int i=0;i<${(pocket||innerWidth<600)?4:6};i++){
+            float angle=(float(i)+.25)*6.2831853/float(${(pocket||innerWidth<600)?4:6});
             vec3 dir=n*.54+(a*cos(angle)+b*sin(angle))*.842;
-            sum+=traceLight(start,dir,invSize,contact)*(.78/float(${innerWidth<600?4:6}));
+            sum+=traceLight(start,dir,invSize,contact)*(.78/float(${(pocket||innerWidth<600)?4:6}));
           }
           return sum;
         }
@@ -20830,7 +20867,7 @@ function bakeRoomLight(){
           vec3 n=normalize(mat3(roomMatrix)*wn);
           float contact;
           vec4 local=localDiffuse(p,n,1./size,contact);
-          contact*=1./float(${innerWidth<600?4:6}+1);
+          contact*=1./float(${(pocket||innerWidth<600)?4:6}+1);
           float blocked=strength*clamp(local.a*1.14,0.,1.);
           // Replace only the occluded part of the HDR dome and coarse field.
           // Keep the solar shadow and direct BRDF independent.
@@ -20848,7 +20885,7 @@ function bakeRoomLight(){
           gloss*=sqrt(access);
         }
 `;
-      const size=768,per=innerWidth<600?32:48,step=48/per,rows=innerWidth<600?12:16;
+      const size=768,per=(pocket||innerWidth<600)?32:48,step=48/per,rows=(pocket||innerWidth<600)?12:16;
       const flux=new T.WebGLRenderTarget(size,size,{minFilter:T.NearestFilter,magFilter:T.NearestFilter,
         depthTexture:new T.DepthTexture(size,size,T.UnsignedIntType)});
       const field=new T.WebGLRenderTarget(per*6,rows*per,{depthBuffer:false});
@@ -20933,7 +20970,7 @@ function bakeRoomLight(){
             vec3 w=giCenter+stepGI*vec3(mod(id.x,sideGI)-sideGI*.5,floor(id.y/sideGI)-3.,mod(id.y,sideGI)-sideGI*.5);
             vec2 center=(toLight*vec4(w,1.)).xy;
             vec3 result=vec3(0.);
-            const int taps=${innerWidth<600?40:76};
+            const int taps=${(pocket||innerWidth<600)?40:76};
             const float radius=10.;
             for(int j=0;j<taps;j++){
               float t=(float(j)+.5)/float(taps);
@@ -21391,7 +21428,7 @@ function finishYard1403(s,key,tex,U,atlas,dynamicShadow){
       const sun=new T.DirectionalLight(new T.Color(...direct.map(v=>v/energy)),energy*sunGain);
       sun.name='Солнце · HDRI';sun.castShadow=true;
       view.add(sun,sun.target);
-      const span=34, size=Math.min(render.capabilities.maxTextureSize,innerWidth<600?1024:2048);
+      const span=34, size=Math.min(render.capabilities.maxTextureSize,(pocket||innerWidth<600)?1024:2048);
       sun.shadow.mapSize.set(size,size);
       Object.assign(sun.shadow.camera,{left:-span,right:span,bottom:-span,top:span,near:1,far:230});
       sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.023;sun.shadow.bias=-.000095;
@@ -21517,7 +21554,7 @@ function finishYard1403(s,key,tex,U,atlas,dynamicShadow){
       toggle.title='Переключить свет (B). Отражённый свет отдельно (G)';
       toggle.style.position='absolute';toggle.style.zIndex='14';
       toggle.style.left='50%';
-      toggle.style.bottom='14px';toggle.style.fontSize=innerWidth<600?'12px':'13px';
+      toggle.style.bottom='14px';toggle.style.fontSize=(pocket||innerWidth<600)?'12px':'13px';
       toggle.addEventListener('pointerdown',e=>e.stopPropagation());
       viewport.append(toggle);
       let active=false,prior='',nearDirty=true;
@@ -23711,7 +23748,7 @@ const hp=$("hp"),hpLot=$("hp-lot");
     canvas.addEventListener("webglcontextlost", () => {
       stopWalking();
       drive.leave();
-      showFallback();
+      showFallback('lost');
     });
     viewport.addEventListener("keydown", (event) => {
       if (mode === "drive") {
@@ -23942,7 +23979,7 @@ const hp=$("hp"),hpLot=$("hp-lot");
     // The local daylight volume is created when entering a perspective view.
     if(isWalking())viewport.focus({preventScroll:true});
     if (!initialRoad && initialView?.dataset.view === "town") openTown();
-    draw();
+    if(!pocket)draw();
     fallback.hidden = true;
     viewport.dataset.ready = "3d";
 (function position(){
@@ -24052,7 +24089,11 @@ function visit(index) {
 function changeStop(index) {
   if(index<0) return;
   if(index>=journey.length) { location.href=comeback+'#house'; return; }
-  if(location.protocol !== 'file:') history.replaceState(null,'','?stop='+journey[index].id+(returnPages.has(tourSource)?'&from='+tourSource:''));
+  if(location.protocol !== 'file:'){
+    const url=new URL(location.href);
+    url.searchParams.set('stop',journey[index].id);
+    history.replaceState(null,'',url);
+  }
   visit(index);
 }
 back.onclick = () => changeStop(stage-1);
@@ -24060,7 +24101,7 @@ onward.onclick = () => changeStop(stage+1);
 visit(journey.findIndex(s=>s.id===currentStop()));
 requestAnimationFrame(()=>{
   clearTimeout(loadingFallback);
-  document.getElementById('tour-loading').remove();
+  if(tourRetry.hidden)message.remove();
 });
 
 })();
@@ -24164,7 +24205,14 @@ SOFTWARE.
       const img=new Image();
       img.src=$('map-'+name).textContent;
       await img.decode();
-      const tex=name==='laneGreen'?await turfAtlas(img):new Terrain3D.Texture(img);
+      
+      let source=img;
+      if(pocket&&name==='streetSdf'){
+        source=document.createElement('canvas');
+        source.width=img.width/2;source.height=img.height/2;
+        source.getContext('2d').drawImage(img,0,0,source.width,source.height);
+      }
+      const tex=name==='laneGreen'?await turfAtlas(img):new Terrain3D.Texture(source);
       tex.name=name;
       tex.minFilter=Terrain3D.LinearMipmapLinearFilter;
       tex.generateMipmaps=true;
@@ -24185,7 +24233,18 @@ SOFTWARE.
   }
   async function boot() {
     try {
+      
+      viewport.dataset.quality=pocket?'mobile':'full';
+      // Check the actual renderer context once, with the same canvas and
+      // attributes. A timeout, decode error or context loss is not a GPU test.
+      const options={alpha:true,antialias:true,powerPreference:pocket?'default':'high-performance'};
+      tourContext=tourCanvas.getContext('webgl2',options);
+      if(!tourContext&&pocket)tourContext=tourCanvas.getContext('webgl2',{...options,antialias:false});
+      if(!tourContext)return showFallback('webgl');
+      tourLoading.textContent='Подготавливаем материалы';
       const [maps]=await Promise.all([loadRoadMaps(),readElectric()]);
+      tourLoading.textContent='Собираем посёлок и освещение';
+      if(pocket)await tourFrame();
       start(maps);
     } catch (error) {
       console.error(error);
