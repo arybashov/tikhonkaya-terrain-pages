@@ -17,7 +17,7 @@ button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:none;p
 button:hover,a:hover{background:#324f3211}
 button:focus-visible,a:focus-visible{outline:2px solid #c36c43;outline-offset:3px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
-header,aside,#trips,#yard,#map button{position:absolute;box-shadow:0 6px 26px #241f101a,0 1px 3px #241f1012;background:var(--paper)}
+header,aside,#trips,#map button{position:absolute;box-shadow:0 6px 26px #241f101a,0 1px 3px #241f1012;background:var(--paper)}
 [hidden]{display:none!important}
 header{left:var(--pad);top:var(--pad);width:291px;border-radius:21px;padding:17px 19px 16px}
 #who{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.3px;font-weight:800;text-transform:uppercase}
@@ -83,8 +83,6 @@ aside button{height:42px;width:47px;font-weight:800}
 #play{width:42px;color:var(--milk);background:var(--ink)}
 #play svg{stroke:none;fill:currentColor;width:16px}
 #speed{font-size:16px}
-#yard{color:var(--ink);left:var(--pad);bottom:var(--pad);height:45px;padding:0 18px;font-size:13px;text-decoration:none}
-#yard svg{width:16px}
 button[aria-pressed=true]{color:var(--milk);background:var(--ink)}
 #map{pointer-events:none}
 #map>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -100,7 +98,6 @@ button[aria-pressed=true]{color:var(--milk);background:var(--ink)}
 #map button:not(.peek):not(:focus-visible),#map:has(.peek) button:not(.peek){width:0;height:0;padding:0;overflow:hidden;box-shadow:none;outline:none}
 #walkmate:not(:hover):not(:focus-visible) svg,#kin button:not(:hover):not(:focus-visible) svg{display:none}
 #walkmate{padding-left:8px}
-@media(max-width:1450px){#yard{display:none}}
 @media(max-width:610px){
  header{width:min(270px,calc(100vw - 28px));padding:12px 15px;border-radius:17px}
  h1{font-size:18px;margin-top:3px}#who{font-size:10px}#tools{margin-top:7px}
@@ -157,6 +154,5 @@ aside select{font:inherit;font-weight:720;color:var(--ink);border:0;cursor:point
  <button id="speed" title="Скорость прогулки" aria-label="Изменить скорость">1×</button>
  <button id="play" aria-label="Пауза"></button>
 </aside>
-<a id="yard" href="?t=600&weekday=6#swing"><svg viewBox="0 0 24 24"><path d="M4 20V10L12 3L20 10V20H4ZM10 20V14H14V20"/></svg>Двор с качелями</a>
 <script src="./scene.js?v=31"></script>
 </body></html>
