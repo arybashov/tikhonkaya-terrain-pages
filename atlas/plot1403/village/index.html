@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Тихонькая · Жизнь посёлка</title>
+<style>
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#223c31;--milk:#fffaf0;--paper:#fffaf0f7;--pad:clamp(14px,2.1vw,30px);color:var(--ink);background:#e8e4d7;font:650 14px/1.35 Manrope,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+main{position:absolute;inset:0;display:grid;place-items:center}
+canvas{display:block;cursor:grab;outline:none;touch-action:none}
+canvas:active{cursor:grabbing}
+button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;touch-action:manipulation;border-radius:33px;transition:background .15s}
+button:hover,a:hover{background:#324f3211}
+button:focus-visible,a:focus-visible{outline:2px solid #c36c43;outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+header,aside,#trips,#yard,#map button{position:absolute;box-shadow:0 6px 26px #241f101a,0 1px 3px #241f1012;background:var(--paper)}
+[hidden]{display:none!important}
+header{left:var(--pad);top:var(--pad);width:291px;border-radius:21px;padding:17px 19px 16px}
+#who{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.3px;font-weight:800;text-transform:uppercase}
+#clockrow{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#who{font-variant-numeric:tabular-nums;letter-spacing:.65px;flex-wrap:wrap;gap:4px 7px}
+#who time{white-space:nowrap;letter-spacing:.3px}
+#now{font-size:11px;font-weight:800;gap:4px;padding:5px 8px;background:#e4e9d8;flex:none}
+#now svg{width:13px;height:13px}
+#now:disabled{opacity:1;color:#356349;background:transparent;padding:4px 0;cursor:default}
+#now:disabled svg{display:none}
+#now:disabled:before{content:'';height:6px;width:6px;border-radius:50%;background:#52845d}
+#now:not(:disabled):hover{background:#cedbbc}
+#who:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--cloth)}
+h1{font-size:20px;margin:6px 0 2px;letter-spacing:-.7px;font-weight:800}
+#where{font-size:13px;font-weight:600;opacity:.72}
+#spot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#walkmate{font-size:12px;padding:3px 8px 3px 3px;background:#e4ebdc;gap:4px}
+#walkmate svg{width:24px;height:24px;stroke:none}
+#walkmate:hover{background:#d2e0c3}
+#walkmate:after{content:'→';padding:0 2px}
+#tools{display:flex;align-items:center;justify-content:space-between;margin:11px 0 -3px;gap:6px;font-size:13px}
+#shift{font-variant-numeric:tabular-nums}
+#itinerary{border-radius:8px;padding:4px 0;gap:6px;min-width:0}
+#itinerary span{overflow:hidden;text-overflow:ellipsis}
+#itinerary svg{width:13px;height:13px}
+#day{padding:7px 11px;background:#e8e8d9;gap:6px;font-size:12px;font-weight:800}
+#day svg{width:15px;height:15px}
+#day[aria-expanded=true]{background:var(--ink);color:var(--milk)}
+#journal{margin-top:14px;border-top:1px solid #293d3021;padding:12px 0 2px;font-size:13px;overflow:auto;max-height:calc(100dvh - 298px);overscroll-behavior:contain}
+#journal.more{mask-image:linear-gradient(to bottom,black calc(100% - 25px),transparent)}
+#bio{font-weight:550;line-height:1.45}
+#kin{display:flex;gap:6px;margin:10px 0 14px}
+#kin button{flex:1;justify-content:flex-start;background:#ebeadd;padding:5px 8px;gap:7px;font-size:13px;line-height:1.2}
+#kin button:hover{background:#dce1cd}
+#kin svg{width:28px;height:28px;stroke:none}
+#kin span{display:grid;text-align:left}
+#kin small{font-weight:650;opacity:.76;font-size:10px}
+#needs{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+#needs label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;font-size:12px}
+#needs output{font-size:11px;font-variant-numeric:tabular-nums;opacity:.74}
+#needs progress{width:100%;height:5px;grid-column:span 2;border-radius:4px;overflow:hidden;appearance:none;border:0;background:#e7e4d7;color:#527b5a}
+#needs progress::-webkit-progress-bar{background:#e7e4d7}
+#needs progress::-webkit-progress-value{background:currentColor;border-radius:4px}
+#needs progress::-moz-progress-bar{background:currentColor;border-radius:4px}
+#needs progress.low{color:#bb6338}
+#journal h2{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.25px;margin:16px 0 8px}
+#journal h2 span+span{font-size:11px;opacity:.75;font-weight:650;letter-spacing:0;text-transform:none}
+#plans{display:grid;gap:7px;font-size:12px}
+#plans div{display:flex;gap:10px}
+#plans time{min-width:38px;opacity:.71;font-variant-numeric:tabular-nums}
+#plans .date{color:#9e4d2a}
+#plans .date:after{content:'♥';margin-left:auto}
+#plans .outing{color:#386c50;font-weight:800}
+#plans .outing:after{content:'●●';font-size:9px;letter-spacing:-.3px;margin-left:auto;align-self:center}
+#trips{left:0;top:calc(100% + 7px);display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px;padding:8px;gap:3px}
+#trips button{font-size:13px;padding:10px 0}
+#trips [data-trip="drive"],#trips [data-trip="stroll"]{grid-column:span 2;background:#d8e6d6}
+#trips [data-trip="stroll"][aria-pressed=true]{background:var(--ink)}
+#trips [data-trip="drive"][aria-pressed=true]{background:var(--ink)}
+aside{top:var(--pad);right:var(--pad);border-radius:32px;display:flex;align-items:center;padding:5px}
+aside button{height:42px;width:47px;font-weight:800}
+#all{padding:0 16px;width:auto}
+#play{width:42px;color:var(--milk);background:var(--ink)}
+#play svg{stroke:none;fill:currentColor;width:16px}
+#speed{font-size:16px}
+#yard{color:var(--ink);left:var(--pad);bottom:var(--pad);height:45px;padding:0 18px;font-size:13px;text-decoration:none}
+#yard svg{width:16px}
+button[aria-pressed=true]{color:var(--milk);background:var(--ink)}
+#map{pointer-events:none}
+#map>svg{position:absolute;inset:0;width:100%;height:100%}
+#map button{transform:translate(-50%,-100%);gap:5px;padding:4px 10px 4px 4px;font-size:12px}
+#map button svg{width:26px;height:26px;stroke:none}
+#map button[aria-pressed=true]{background:var(--ink)}
+#house{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:var(--paper);box-shadow:0 4px 15px #241f1026;display:flex;align-items:center;border-radius:22px;padding:2px;gap:2px}
+#house button{position:relative;inset:auto!important;transform:none;box-shadow:none;background:transparent}
+#house button:not(:only-child){padding:4px}
+#house button:not(:only-child) span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--milk);padding:4px 10px;border-radius:15px;pointer-events:none}
+#house button:not(:only-child):not(:hover):not(:focus-visible) span{display:none}
+#map #house button:hover{background:var(--ink);color:var(--milk)}
+#map button:not(.peek):not(:focus-visible),#map:has(.peek) button:not(.peek){width:0;height:0;padding:0;overflow:hidden;box-shadow:none;outline:none}
+#walkmate:not(:hover):not(:focus-visible) svg,#kin button:not(:hover):not(:focus-visible) svg{display:none}
+#walkmate{padding-left:8px}
+@media(max-width:1450px){#yard{display:none}}
+@media(max-width:610px){
+ header{width:min(270px,calc(100vw - 28px));padding:12px 15px;border-radius:17px}
+ h1{font-size:18px;margin-top:3px}#who{font-size:10px}#tools{margin-top:7px}
+ #journal{position:fixed;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 53px);border:0;background:var(--paper);border-radius:18px;padding:14px 16px;box-shadow:0 6px 26px #241f101a;max-height:max(126px,min(36dvh,calc(100dvh - 355px)))}
+ #journal h2{margin-top:12px}#kin{margin:8px 0 10px}
+ aside{top:auto;bottom:var(--pad);padding:4px}aside button{height:36px;width:41px;font-size:12px}#play{width:36px}
+}
+@media(max-height:550px){header{padding:10px 13px;width:253px;max-height:calc(100dvh - 96px);overflow:auto}h1{font-size:16px}#tools{margin-top:4px}#journal,#trips{position:static;max-height:none;box-shadow:none;padding:9px 0}#itinerary{font-size:12px}}
+aside select{font:inherit;font-weight:720;color:var(--ink);border:0;cursor:pointer;background:transparent;padding:0 6px;border-radius:20px;min-height:38px}
+#places{font:inherit;width:100%;margin-top:10px;padding:7px 10px;border:0;border-radius:20px;cursor:pointer;background:#e4e9d8;color:var(--ink)}
+#stories{width:109px;background:#e4e9d8;padding-left:11px}
+#weekday{width:60px}
+@media(max-width:820px){
+ aside{top:auto;bottom:var(--pad);max-width:calc(100vw - 2*var(--pad));font-size:13px}
+ #all{padding:0 9px}#stories{width:99px}#weekday{width:51px}
+}
+@media(max-width:385px){#all{font-size:0;gap:0}aside select{font-size:12px}}
+#follow{display:block;float:right;background:var(--ink);color:var(--milk);padding:6px 11px;font-size:12px;font-weight:700;margin:-4px -6px 5px 6px}
+#follow[hidden]{display:none}
+.whole aside{top:auto;bottom:var(--pad)}
+</style>
+</head>
+<body>
+<main>Собираем Тихонькую…</main>
+<div id="map" hidden>
+ <div id="house" hidden></div>
+ <svg aria-hidden="true">
+  <path id="border" stroke="#fff9ee" stroke-width="6"/>
+  <path id="trace" stroke-width="3" stroke="#c36530" stroke-dasharray="7 5"/>
+  <circle id="finish" r="5" fill="#c36530" stroke="#fff9ee" stroke-width="2.5"/>
+ </svg>
+</div>
+<header>
+ <button hidden id="follow" title="Следить за выбранным персонажем (Esc)">Следить</button><div id="clockrow"><div id="who"><span id="label"></span><time id="clock"></time></div><button id="now" title="Вернуться к текущему времени устройства"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.4 7M4 4v6h6M12 7v5l3 2"/></svg>Сейчас</button></div><h1></h1>
+ <div id="spot"><div id="where"></div><button id="walkmate" hidden></button></div>
+ <select id="places" hidden aria-label="Перейти к дому или парку"><option value="">Все дома</option><option value="park">Парк и магазин</option></select>
+ <div id="tools">
+  <div id="shift" hidden></div>
+  <button id="itinerary" aria-expanded="false" aria-controls="trips"><span>Следующая прогулка</span><svg viewBox="0 0 16 16"><path d="M3 6L8 11L13 6"/></svg></button>
+  <button id="day" aria-expanded="false" aria-controls="journal"><svg viewBox="0 0 18 18"><rect x="2" y="3" width="14" height="13" rx="3"/><path d="M6 1.5V5M12 1.5V5M2 7.5H16M6 11H9"/></svg>День</button>
+ </div>
+ <div id="trips" hidden></div>
+ <section id="journal" hidden aria-label="Распорядок дня">
+  <div id="bio"></div><div id="kin"></div>
+  <div id="needs"></div>
+  <h2><span id="today"></span><span id="food"></span></h2>
+  <div id="plans"></div>
+ </section>
+</header>
+<aside aria-label="Вид и скорость">
+ <select id="stories" aria-label="События в посёлке"><option value="">События</option></select>
+ <select id="weekday" aria-label="День недели"></select>
+ <button id="all" aria-pressed="false" title="Общий вид"><svg viewBox="0 0 24 24"><path d="M2 7L9 3L15 7L22 3V17L15 21L9 17L2 21ZM9 3V17M15 7V21"/></svg>Посёлок</button>
+ <button id="speed" title="Скорость прогулки" aria-label="Изменить скорость">1×</button>
+ <button id="play" aria-label="Пауза"></button>
+</aside>
+<a id="yard" href="?t=600&weekday=6#swing"><svg viewBox="0 0 24 24"><path d="M4 20V10L12 3L20 10V20H4ZM10 20V14H14V20"/></svg>Двор с качелями</a>
+<script src="./scene.js?v=31"></script>
+</body></html>
