@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звени-город — Барн 144</title>
+<style>
+@font-face{font-family:Manrope;src:url(../fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{color:#24362d;background:#e9e5d9;font-family:Manrope,Arial,sans-serif}
+html,body{height:100%;margin:0;overflow:hidden}
+main{position:absolute;inset:0 0 52px}
+canvas{display:block;width:100%;height:100%;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+nav{display:flex;position:absolute;bottom:clamp(10px,3vh,24px);left:50%;transform:translateX(-50%);border-radius:24px;padding:4px;background:#fffcf3dc;box-shadow:0px 2px 8px #3e311415}
+button{color:inherit;border:0;background:none;font:600 clamp(12px,2.1vw,14px)/1.2 Manrope,Arial,sans-serif;padding:10px clamp(13px,3.8vw,22px);border-radius:24px;cursor:pointer;white-space:nowrap;transition:background .22s,color .22s}
+button:hover{background:#e8e5d7}
+button[aria-pressed=true]{background:#24362d;color:#fffcf3}
+button:focus-visible{outline:2px solid #ca8730}
+</style>
+</head>
+<body><a href="../index.html#house-144" style="position:fixed;left:16px;top:16px;z-index:5;font:600 15px Arial;color:#24362d;background:#fffcf3;padding:11px 20px;text-decoration:none;border-radius:28px">← К домам</a>
+<main></main>
+<nav aria-label="Вид макета">
+<button type="button">Снаружи</button>
+<button type="button">Без крыши</button>
+<button type="button">План</button>
+</nav>
+<script src="model.js"></script>
+</body></html>
