@@ -8,7 +8,7 @@
 <meta name="description" content="Эскизный проект посёлка у села Тихонькая. Прогулка от долины Катуни к домам, садам и парку с «Руной Звука». Планировки, макет в 3D и контакты.">
 <link rel="icon" href="seal.svg">
 <link rel="preload" href="assets/prata-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=46">
+<link rel="stylesheet" href="site.css?v=47">
 <script>if(/^#([1-9]|1\d|20)$/.test(location.hash))location.replace('deck.html'+location.hash)</script>
 <script defer src="site.js?v=45"></script>
 </head>
@@ -19,10 +19,12 @@
 <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
 <symbol id="grow" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 4.7 18.8 20c-.2 1.1-.9 1.4-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5.6 13.1l-4.5-1.6c-1.1-.3-1.1-1.1.3-1.6l19.1-7.6c1-.4 1.9.2 1.5 2.4Z"/></symbol>
 </defs></svg>
 <header id="topbar">
  <a class="brand" href="#top"><img src="seal.svg" alt="" width="58" height="48">Звени-город</a>
  <nav id="nav" aria-label="Разделы сайта"><a href="#place">О месте</a><a href="#plan">Генплан</a><a href="#house">Дома</a><a href="#park">Парк</a><a href="#contact">Контакты</a></nav>
+ <a href="https://t.me/ZveniGorodAltaiBot" target="_blank" rel="noopener" class="bot-link" aria-label="Участки — открыть бота в Telegram" title="Открыть бота в Telegram"><svg aria-hidden="true"><use href="#telegram"/></svg>Участки</a>
  <button id="burger" aria-controls="nav" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
 </header>
 <main>
@@ -35,7 +37,7 @@
   <div class="row"><a class="btn paper" href="village.html#village"><svg><use href="#box"/></svg>Прогулка в 3D</a><a class="textlink" href="deck.html">Презентация<svg><use href="#out"/></svg></a></div>
  </div>
  <div class="park-peek" role="group" aria-label="Миниатюра симуляции">
-  <a href="https://arybashov.github.io/tikhonkaya-terrain-pages/atlas/plot1403/village/?v=45#park" aria-label="Жизнь посёлка — открыть симулятор в парке">
+  <a href="https://arybashov.github.io/tikhonkaya-terrain-pages/atlas/plot1403/village/?v=45#park" target="_blank" rel="noopener" aria-label="Жизнь посёлка — открыть симулятор в парке в новой вкладке">
    <canvas width="520" height="320" aria-hidden="true"></canvas>
    <span>Жизнь посёлка<svg aria-hidden="true"><use href="#out"/></svg></span>
   </a>
@@ -89,6 +91,7 @@
  <div class="eyebrow">06<i></i>Участки и контакты</div><h2>150 000 ₽<br>за сотку</h2>
  <dl><dt>7,5 сотки</dt><dd>1 125 000 ₽</dd><dt>15 соток</dt><dd>2 250 000 ₽</dd></dl>
  <p>Цена на 24 декабря 2026 года. В расчёте учтена только земля. Площадь и наличие конкретного участка уточняйте у Артура.</p>
+ <a href="https://t.me/ZveniGorodAltaiBot" target="_blank" rel="noopener" class="textlink">Посмотреть участки в Telegram<svg aria-hidden="true"><use href="#out"/></svg></a>
  <div class="person"><div><h3>Артур Липатов</h3><a href="tel:+79162375465">8 916 237-54-65</a><a class="textlink" href="https://t.me/Ar4ibas" target="_blank" rel="noopener">Написать в Telegram<svg><use href="#out"/></svg></a></div><a href="https://t.me/Ar4ibas" target="_blank" rel="noopener"><img src="assets/telegram.png" alt="QR-код Telegram Артура"></a></div>
 </div></section>
 </main>

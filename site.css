@@ -21,6 +21,11 @@ nav{gap:clamp(20px,2.95vw,62px)}
 nav a,footer a{transition:opacity .2s}
 nav a:hover,footer a:hover{opacity:.72}
 .btn,.round{justify-content:center;white-space:nowrap;border:1px solid #fffc;border-radius:80px;transition:color .25s,background .25s,border-color .25s,transform .25s}
+.bot-link{display:flex;align-items:center;gap:.6em;border:1px solid #fff9;border-radius:32px;padding:0 1.25em;height:44px;background:#18362d70;transition:background .2s,color .2s}
+.bot-link:hover{background:var(--cream);color:var(--green)}
+.contact>div>.textlink{margin-top:1em}
+@media(max-width:880px){.bot-link{margin-left:auto;margin-right:4vw;height:40px;padding:0 .9em}}
+@media(max-width:400px){.bot-link{font-size:13px;gap:.45em;padding:0 .75em}}
 #burger{display:none}
 .hero{isolation:isolate;position:relative;display:flex;min-height:max(655px,100svh);align-items:center;color:var(--cream);background:#294339;overflow:hidden;padding:145px var(--pad) 114px}
 .sky,.sky:after,.sky img{position:absolute;inset:0;height:100%;width:100%}
