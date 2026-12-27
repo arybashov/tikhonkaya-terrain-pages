@@ -297,6 +297,8 @@ body:has(#guide[open]) aside{visibility:hidden}
 @media(max-width:355px){#genres{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:460px){#notebook{max-height:none}#lifeBar{left:auto;right:var(--pad);bottom:var(--pad)}}
 @media(max-height:460px) and (max-width:660px){#lifeBar{bottom:calc(var(--pad) + 52px)}}
+.observing #places{display:none}
+@media(max-width:610px){.observing #where{display:none}}
 </style>
 </head>
 <body>
@@ -509,5 +511,5 @@ body:has(#guide[open]) aside{visibility:hidden}
  });
 })();
 </script>
-<script defer src="./scene.js?v=43.1" onerror="villageBoot.fail('Не удалось скачать 3D-сцену. Проверьте соединение и попробуйте снова.')"></script>
+<script defer src="./scene.js?v=45" onerror="villageBoot.fail('Не удалось скачать 3D-сцену. Проверьте соединение и попробуйте снова.')"></script>
 </body></html>

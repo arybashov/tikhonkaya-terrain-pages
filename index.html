@@ -8,9 +8,9 @@
 <meta name="description" content="Эскизный проект посёлка у села Тихонькая. Прогулка от долины Катуни к домам, садам и парку с «Руной Звука». Планировки, макет в 3D и контакты.">
 <link rel="icon" href="seal.svg">
 <link rel="preload" href="assets/prata-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=45">
 <script>if(/^#([1-9]|1\d|20)$/.test(location.hash))location.replace('deck.html'+location.hash)</script>
-<script defer src="site.js"></script>
+<script defer src="site.js?v=45"></script>
 </head>
 <body>
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -24,7 +24,7 @@
 <header id="topbar">
  <a class="brand" href="#top"><img src="seal.svg" alt="" width="58" height="48">Звени-город</a>
  <nav id="nav" aria-label="Разделы сайта"><a href="#place">О месте</a><a href="#plan">Генплан</a><a href="#house">Дома</a><a href="#park">Парк</a><a href="#contact">Контакты</a></nav>
- <a class="life" href="https://arybashov.github.io/tikhonkaya-terrain-pages/atlas/plot1403/village/?v=44#map" target="_blank" rel="noopener" title="Открыть симуляцию в новой вкладке"><svg><use href="#people"/></svg>Жизнь посёлка<svg><use href="#out"/></svg></a>
+ <a class="life" href="https://arybashov.github.io/tikhonkaya-terrain-pages/atlas/plot1403/village/?v=45#map" target="_blank" rel="noopener" title="Открыть симуляцию в новой вкладке"><svg><use href="#people"/></svg>Жизнь посёлка<svg><use href="#out"/></svg></a>
  <button id="burger" aria-controls="nav" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
 </header>
 <main>
@@ -35,6 +35,13 @@
   <h1>Звени-город</h1>
   <p>Проект посёлка у села Тихонькая</p>
   <div class="row"><a class="btn paper" href="village.html#village"><svg><use href="#box"/></svg>Прогулка в 3D</a><a class="textlink" href="deck.html">Презентация<svg><use href="#out"/></svg></a></div>
+ </div>
+ <div class="park-peek" role="group" aria-label="Миниатюра симуляции">
+  <a href="https://arybashov.github.io/tikhonkaya-terrain-pages/atlas/plot1403/village/?v=45#park" target="_blank" rel="noopener" aria-label="Парк у Руны. Открыть полную симуляцию в новой вкладке">
+   <canvas width="520" height="320" aria-hidden="true"></canvas>
+   <span>Парк у Руны<svg aria-hidden="true"><use href="#out"/></svg></span>
+  </a>
+  <button hidden type="button" aria-label="Остановить миниатюру"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg></button>
  </div>
  <div class="foot">
   <div class="hero-controls"><button class="round prev" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button><button class="round next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button><span id="position" aria-live="polite">01</span><i></i><span>05</span></div>

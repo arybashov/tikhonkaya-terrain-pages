@@ -113,3 +113,67 @@ for(const button of all('.zoom,[data-view]')){
 }
 viewer.onclick=e=>{if(e.target!==big)viewer.close();else viewer.classList.toggle('expanded')};
 viewer.onclose=()=>viewer.classList.remove('expanded');
+
+// The park and walking poses come from the village renderer. Only the
+// walkers on this path run here. The full scene loads after a click.
+function parkPreview(){
+ const panel=$('.park-peek'),canvas=panel.querySelector('canvas'),ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ const toggle=panel.querySelector('button'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const park=new Image(),people=new Image();
+ park.src='assets/mini-park.webp';people.src='assets/mini-people.webp';
+ const path=[[102,-50],[136,28],[161,66],[216,100],[269,121],[328,135],[405,146],[459,138],[545,111]];
+ const distances=[0];
+ for(let i=1;i<path.length;i++){
+  const [x,y]=path[i],a=path[i-1];
+  distances.push(distances[i-1]+Math.hypot(x-a[0],y-a[1]))
+ }
+ const length=distances[distances.length-1];
+ // Pairs share their pace. Walkers keep to their side on the bend.
+ const walkers=[[0,244,24],[2,269,24],[3,407,-23],[1,378,-23],[4,133,-23]];
+ function pose([model,start,speed],t){
+  const sign=Math.sign(speed),s=((start+t*speed)%length+length)%length;
+  let i=1;while(i<path.length-1&&distances[i]<s)i++;
+  const [x,y]=path[i-1],dx=path[i][0]-x,dy=path[i][1]-y;
+  const f=(s-distances[i-1])/(distances[i]-distances[i-1]);
+  const turn=dy/dx>.26?0:dy/dx<-.10?2:1;
+  const step=Math.floor(t*Math.abs(speed)*8/(model===2?18:24))%8;
+  return {x:x+dx*f,y:y+dy*f+sign*5,u:40*(step+(speed<0?8:0)),v:52*(model*3+turn)}
+ }
+ function draw(t){
+  ctx.drawImage(park,0,0);
+  const group=walkers.map(w=>pose(w,t)).sort((a,b)=>a.y-b.y);
+  for(const {x,y,u,v} of group){
+   ctx.fillStyle='#51381c49';ctx.beginPath();ctx.ellipse(x+7,y-3,11,4,-.47,0,2*Math.PI);ctx.fill();
+   ctx.drawImage(people,u,v,40,52,Math.round(x)-24,Math.round(y)-54,48,62)
+  }
+  // Restore the foreground solar lamp and the tip of the spruce.
+  ctx.save();ctx.beginPath();
+  ctx.rect(223,84,5,60);ctx.rect(230,84,13,6);
+  ctx.moveTo(427,159);ctx.lineTo(440,129);ctx.lineTo(449,159);
+  ctx.closePath();ctx.clip();ctx.drawImage(park,0,0);ctx.restore()
+ }
+ let visible=false,running=!reduce.matches&&!navigator.connection?.saveData;
+ let elapsed=0,previous=0,timer;
+ function tick(){
+  const now=performance.now();
+  elapsed+=Math.min(.2,(now-previous)/1000);previous=now;
+  draw(elapsed);timer=setTimeout(tick,1000/15)
+ }
+ function update(){
+  clearTimeout(timer);
+  toggle.setAttribute('aria-label',running?'Остановить миниатюру':'Запустить миниатюру');
+  panel.classList.toggle('paused',!running);
+  toggle.querySelector('path').setAttribute('d',running?'M5 3v10M11 3v10':'M4 3l8 5-8 5Z');
+  if(visible&&running&&!document.hidden){previous=performance.now();tick()}
+ }
+ Promise.all([park.decode(),people.decode()]).then(()=>{
+  draw(0);toggle.hidden=false;toggle.onclick=()=>{running=!running;update()};
+  document.addEventListener('visibilitychange',update);
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;update()
+  }).observe(panel);
+  else{visible=true;update()}
+ }).catch(()=>{toggle.hidden=true})
+}
+parkPreview();
