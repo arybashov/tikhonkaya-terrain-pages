@@ -88,7 +88,7 @@ function chooseStop(n){
  $('.scene figcaption').textContent=label;
  const img=$('.scene .zoom img');img.alt=label;img.src=src;
  $('#view-title').textContent=title;$('#view-copy').textContent=copy;
- $('#walk3').href='tour.html?stop='+id;$('#pano').href='tour-360.html?stop='+id;
+ $('#walk3').href='tour.html?stop='+id+'&v=49';$('#pano').href='tour-360.html?stop='+id;
  activate(all('#views button'),stop);
  const el=all('#views button')[stop];
  $('#views').scrollLeft=el.offsetLeft-($('#views').clientWidth-el.offsetWidth)/2;
